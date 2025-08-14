@@ -7,10 +7,25 @@ return {
 	  config = function()
 		  require('telescope').setup {
 			  defaults = {
-				  file_ignore_patterns = {"%.min.js$", "/.*/%.min.js$", "node_modules"},
+				  file_ignore_patterns = {
+					  "%.min.js$", "/.*/%.min.js$", "node_modules", 
+					  "%.pyc$", "%.pyc$", "%.pyo$"
+				  },
 			  },
 			  pickers = {
 				  find_files = {
+					  theme="ivy"
+				  },
+				  live_grep = {
+					  theme="ivy"
+				  },
+				  buffers = {
+					  theme="ivy"
+				  },
+				  help_tags = {
+					  theme="ivy"
+				  },
+				  commands = {
 					  theme="ivy"
 				  },
 			  },

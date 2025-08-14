@@ -1,33 +1,39 @@
 local coms = vim.api.nvim_create_user_command
 coms(
-    'NewNote',
-    function()
-        local note_name = vim.fn.input("Note Name: ")
-		-- sub_dir is optional
-        local sub_dir = vim.fn.input("Subdirectory (optional): ")
+	'NewNote',
+	function()
+		-- Vraag om de naam van de note
+		local note_name = vim.fn.input("Note naam: ")
 
-        local note_dir = vim.fn.expand("$HOME") .. "/notes/" .. sub_dir
+		-- Vraag om de subdirectory (optioneel)
+		local sub_dir = vim.fn.input("Subdirectory (leeg laten voor hoofdmap): ")
 
-        local note_type = "md" -- Change this to your desired file type
+		-- Stel het pad naar de notes directory in
+		local note_dir = vim.fn.expand("$HOME") .. "/notes"
+		if sub_dir ~= "" then
+			note_dir = note_dir .. "/" .. sub_dir
+		end
 
-        -- Create the notes directory if it doesn't exist
-        if not vim.fn.isdirectory(note_dir) then
-            vim.fn.mkdir(note_dir, "p")
-        end
+		local note_type = "md" -- Change this to your desired file type
 
-        -- Create the note file
-        local note_file = note_dir .. "/" .. note_name .. "." .. note_type
-        vim.cmd("edit " .. note_file)
+		-- Maak de notes directory aan als deze niet bestaat
+		if not vim.fn.isdirectory(note_dir) then
+			vim.fn.mkdir(note_dir, "p")
+		end
 
-        -- Insert a template or header if needed
-        vim.api.nvim_buf_set_lines(0, 0, 0, false, {
+		-- Maak het note bestand aan
+		local note_file = note_dir .. "/" .. note_name .. "." .. note_type
+		vim.cmd("edit " .. note_file)
+
+		-- Voeg een template of header toe indien nodig
+		vim.api.nvim_buf_set_lines(0, 0, 0, false, {
 			"# " .. note_name,
 			"",
 			"## Tags",
 			"- "
 		})
-    end,
-    { nargs = "*" }
+	end,
+	{}
 )
 
 vim.api.nvim_set_keymap('n', '<leader>nn', ':NewNote<CR>', { noremap = true, silent = false })

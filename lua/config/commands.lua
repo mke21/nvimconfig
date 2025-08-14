@@ -62,7 +62,7 @@ coms(
   end,
   {}
 )
--- Definieer een keybinding om het commando uit te voeren
+
 vim.api.nvim_set_keymap('n', '<leader>ss', ':SaveSession<CR>', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', '<leader>ls', ':LoadSession<CR>', { noremap = true, silent = true })
 

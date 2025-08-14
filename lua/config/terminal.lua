@@ -1,7 +1,7 @@
 vim.opt.termguicolors = true -- better colors in terminal
 
 
-local shell = vim.loop.os_uname().sysname == "Windows_NT" and "pwsh" or "zsh"
+local shell = vim.loop.os_uname().sysname == "Windows_NT" and "pwsh" or (vim.fn.executable("zsh") == 1 and "zsh" or "bash")
 
 
 require("toggleterm").setup{

@@ -38,9 +38,20 @@ local servers = {
     Lua = {
       workspace = { checkThirdParty = false },
       telemetry = { enable = false },
+	  diagnostics = {
+		globals = {'vim'}, -- Voeg 'vim' toe aan de globale variabelen
+	},
     },
   },
+  bicep = {
+	  cmd = { "bicep-lsp" },
+	  filetypes = { "bicep" },
+  },
 }
+
+vim.cmd [[
+  autocmd BufNewFile,BufRead *.bicep set filetype=bicep
+]]
 
 require('neodev').setup()
 
